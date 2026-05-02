@@ -7,7 +7,7 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 const productRoutes = require('./routes/productRoutes');
 const userRoutes = require('./routes/userRoutes');
 const Product = require('./models/Product');
-const { products } = require('../src/data/products');
+const { products } = require('./data/products');
 
 dotenv.config();
 
