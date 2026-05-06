@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import API_URL from '../config';
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
@@ -13,9 +14,9 @@ export default function AdminDashboard() {
   }, []);
 
   const fetchProducts = async () => {
-    const res = await fetch('http://localhost:5000/api/products');
+    const res = await fetch(`${API_URL}/api/products`);
     const data = await res.json();
-    setProducts(data);
+    setProducts(data.products || []);
   };
 
   const handleInputChange = (e) => {
@@ -26,8 +27,8 @@ export default function AdminDashboard() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const url = isEditing 
-      ? `http://localhost:5000/api/products/${form.id}` 
-      : 'http://localhost:5000/api/products';
+      ? `${API_URL}/api/products/${form.id}` 
+      : `${API_URL}/api/products`;
     const method = isEditing ? 'PUT' : 'POST';
 
     try {
@@ -55,7 +56,7 @@ export default function AdminDashboard() {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await fetch(`http://localhost:5000/api/products/${id}`, { method: 'DELETE' });
+        await fetch(`${API_URL}/api/products/${id}`, { method: 'DELETE' });
         fetchProducts();
       } catch (err) {
         console.error(err);

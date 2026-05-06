@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard';
+import API_URL from '../config';
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -12,16 +13,16 @@ export default function ProductDetail() {
   const [related, setRelated] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/products/${slug}`)
+    fetch(`${API_URL}/api/products/${slug}`)
       .then(res => res.json())
-      .then(data => setProduct(data))
+      .then(data => setProduct(data.product || null))
       .catch(err => console.error(err));
       
-    fetch('http://localhost:5000/api/products')
+    fetch(`${API_URL}/api/products`)
       .then(res => res.json())
       .then(data => {
         // filter related products once product is loaded
-        setRelated(data);
+        setRelated(data.products || []);
       })
       .catch(err => console.error(err));
   }, [slug]);

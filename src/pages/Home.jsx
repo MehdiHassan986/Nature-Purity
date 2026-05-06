@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import API_URL from '../config';
 
 export default function Home() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch(`${API_URL}/api/products`)
       .then(res => res.json())
-      .then(data => setProducts(data))
+      .then(data => setProducts(data.products || []))
       .catch(err => console.error("Error fetching products:", err));
   }, []);
 

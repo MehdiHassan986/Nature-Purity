@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import API_URL from '../config';
 
 const PRICE_RANGES = [
   { label: 'All Prices', min: 0, max: Infinity },
@@ -23,11 +24,12 @@ export default function Products() {
   const urlCategory = searchParams.get('category') || '';
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch(`${API_URL}/api/products`)
       .then(res => res.json())
       .then(data => {
-        setProducts(data);
-        const uniqueCategories = ['All', ...new Set(data.map(p => p.category))];
+        const productsData = data.products || [];
+        setProducts(productsData);
+        const uniqueCategories = ['All', ...new Set(productsData.map(p => p.category))];
         setCategories(uniqueCategories);
       })
       .catch(err => console.error("Error fetching products:", err));
